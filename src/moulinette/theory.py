@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy import optimize, sparse
+from scipy import integrate, optimize, sparse
 from scipy.sparse.linalg import spsolve
 from scipy.special import gammaln, logsumexp
 
@@ -88,16 +88,15 @@ def tandem_jackson(lam: float, K: int, mu_s: float, mu_f: float, quantiles=(50, 
     out = {"stable": True, "rho1": s1["rho"], "rho2": s2["rho"], "W1": s1["W"], "W2": s2["W"],
            "W": s1["W"] + s2["W"], "VarW": s1["VarW"] + s2["VarW"], "L1": s1["L"], "L2": s2["L"],
            "P_wait1": s1["P_wait"]}
-    # quantiles de T1 + T2 par convolution numérique des densités
-    tmax = out["W"] + 40 * math.sqrt(out["VarW"])
-    grid = np.linspace(0, tmax, 200_001)
-    dt = grid[1] - grid[0]
-    f1 = mmc_sojourn_pdf(grid, lam, mu_s, K)
-    f2 = (mu_f - lam) * np.exp(-(mu_f - lam) * grid)
-    f = np.convolve(f1, f2)[: grid.size] * dt
-    F = np.cumsum(f) * dt
+    # quantiles de T1 + T2 (indépendants) : P(T ≤ x) = ∫ f1(s) (1 - e^{-β(x-s)}) ds, β = μ_f - λ
+    # (une première version par np.convolve sur grille sous-estimait p99 de 1 % : repérée
+    #  grâce à la validation simu vs théorie, cf. rapport/iterations.md)
+    beta = mu_f - lam
+    cdf = lambda x: integrate.quad(lambda s: mmc_sojourn_pdf(s, lam, mu_s, K) * -np.expm1(-beta * (x - s)),  # noqa: E731
+                                   0, x, limit=200)[0]
+    hi = out["W"] + 40 * math.sqrt(out["VarW"])
     for q in quantiles:
-        out[f"p{q}"] = float(np.interp(q / 100, F, grid))
+        out[f"p{q}"] = optimize.brentq(lambda x: cdf(x) - q / 100, 0, hi)
     return out
 
 

@@ -113,3 +113,16 @@ def test_ctmc_numerique_vs_naissance_mort():
 def test_fini_tend_vers_infini():
     a, b = th.mmck(5, 1, 8), th.mmck(5, 1, 8, 400)
     assert b["W"] == pytest.approx(a["W"], rel=1e-9)
+
+
+def test_quantiles_tandem_vs_monte_carlo_exact():
+    """p99 théorique du tandem (quadrature) vs tirage direct de T1 + T2 indépendants."""
+    lam, mu, c, mf = 6, 0.5, 16, 8
+    m = th.mmck(lam, mu, c)
+    r = np.random.default_rng(0)
+    n = 2_000_000
+    T = r.exponential(1 / mu, n) + (r.random(n) < m["P_wait"]) * r.exponential(1 / m["theta"], n) \
+        + r.exponential(1 / (mf - lam), n)
+    j = th.tandem_jackson(lam, c, mu, mf)
+    for q in (50, 90, 99):
+        assert j[f"p{q}"] == pytest.approx(np.percentile(T, q), rel=0.01)

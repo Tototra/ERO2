@@ -16,9 +16,9 @@ from ..experiment import run_scenarios, save_campaign
 from ..models.tandem import Config, Population, simulate
 from ..plots import errbar, plt, save
 from ..stats import ci_mean, paired, required_reps, welch
-from .common import C1, SIM, campaign, write_table
+from .common import C1, SIM, write_table
 
-B = 100
+B = 200
 
 
 def single(lam, mu, c, K=None, horizon=6000.0):
@@ -66,7 +66,10 @@ def theory_cases():
 def theory_table(run_dir_holder):
     cases = theory_cases()
     scen = {name: cfg for name, cfg, _, _ in cases}
-    raw = run_scenarios(scen, B, SIM["seed"])
+    # graine distincte par cas : les tests de validation doivent être INDÉPENDANTS entre eux
+    # (avec des CRN communs, un tirage malchanceux fait échouer tous les cas corrélés à la fois)
+    raw = pd.concat([run_scenarios({n: c}, B, SIM["seed"] + 1000 * (k + 1)) for k, (n, c) in enumerate(scen.items())],
+                    ignore_index=True)
     out = save_campaign("validation", raw, scen, B, SIM["seed"], {"part": "simu vs théorie"})
     rows = []
     for name, _, targets, model in cases:
@@ -110,10 +113,10 @@ def cm_example(out):
     II = Config(populations=[Population("A", 5, 3)], K=2, mu_f=None, **short)
     Bc = 200
     a = np.array([simulate(I, 0, b)["metrics"]["T_mean"] for b in range(Bc)])
-    b_ = np.array([simulate(II, 0, b)["metrics"]["T_mean"] for b in range(Bc)])
-    # sans CRN : II tiré avec une autre graine
+    b_ = np.array([simulate(II, 0, b)["metrics"]["T_mean"] for b in range(Bc)])  # mêmes flux (CRN)
+    # sans CRN (comme dans le CM) : II tiré avec une autre graine
     b_ind = np.array([simulate(II, 1, b)["metrics"]["T_mean"] for b in range(Bc)])
-    wrong = np.mean(b_ < a)
+    wrong = np.mean(b_ind < a)
     pr, we = paired(a, b_), welch(a, b_ind)
     longI = Config(populations=[Population("A", 5, 6)], K=1, mu_f=None, horizon=2000, warmup=200)
     longII = Config(populations=[Population("A", 5, 3)], K=2, mu_f=None, horizon=2000, warmup=200)
@@ -122,11 +125,11 @@ def cm_example(out):
     prl = paired(la, lb)
 
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
-    d = b_ - a
+    d = b_ind - a
     ax[0].hist(d, bins=40, color="#9db7e8")
     ax[0].axvline(0, color="k", lw=1)
     ax[0].axvline(12 / 11 - 1, color="#e0663a", lw=1.5, label="Δ théorique = 0,091")
-    ax[0].set(title=f"200 runs isolés (~100 agents) : Δ = T_II − T_I\n{100*wrong:.0f} % des runs concluent « II meilleure »",
+    ax[0].set(title=f"200 paires de runs isolés indépendants (~100 agents)\n{100*wrong:.0f} % concluent à tort « II meilleure »",
               xlabel="Δ (min)", ylabel="nb de runs")
     ax[0].legend()
     labels = ["Welch\n(sans CRN)", "Apparié CRN\n(runs courts)", "Apparié CRN\n(runs longs)"]
