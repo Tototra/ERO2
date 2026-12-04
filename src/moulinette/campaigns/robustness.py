@@ -29,7 +29,7 @@ CONFIGS = {
 
 
 # ------------------------------------------------------------------ lois non exponentielles
-def service_laws():
+def service_laws():  # noqa: D103
     scen = {}
     for law, cv in (("exp", 1.0), ("det", 0.0), ("lognorm", 0.5), ("lognorm", 2.0), ("lognorm", 3.0)):
         scen[f"{law} cv={cv:g}"] = case1_cfg(service_dist=law, service_cv=cv)
@@ -78,9 +78,7 @@ def rush():
         tasks = [(cfg.to_dict(), SIM["seed"], list(range(s, s + 10)), bins) for s in range(0, B, 10)]
         with ProcessPoolExecutor() as ex:
             res = pd.concat(ex.map(_rush_worker, tasks))
-        res["config"] = name
-        raws.append(res)
-        m = res.groupby("bin").agg(["mean", "std", "count"])
+        m = res.drop(columns="rep").groupby("bin").agg(["mean", "std", "count"])
         t = bins[:-1][m.index.to_numpy()[m.index < len(bins) - 1]]
         sel = m.index < len(bins) - 1
         for k, (key, lab) in enumerate((("T", "E[T] livrés (min)"), ("blank", "P_blank"), ("err", "P_err"))):
@@ -89,7 +87,9 @@ def rush():
             ax[k].plot(t + 5, mu, color=COLORS[i], label=name)
             ax[k].fill_between(t + 5, mu - h, mu + h, color=COLORS[i], alpha=0.2)
             ax[k].set(ylabel=lab, xlabel="date du push (min)")
-        r = res[(res.bin >= 24) & (res.bin < 30)].groupby("rep").mean(numeric_only=True)  # heure de rush
+        r = res[(res.bin >= 24) & (res.bin < 30)].groupby("rep").mean()  # heure de rush
+        res["config"] = name
+        raws.append(res)
         rows.append({"configuration": name, "E[T] pendant le rush": ci_mean(r["T"]).mean, "± IC95": ci_mean(r["T"]).half,
                      "P_blank rush": ci_mean(r["blank"]).mean, "P_err rush": ci_mean(r["err"]).mean,
                      f"P(T > {UX['unacceptable_min']:.0f} min) rush": ci_mean(r["late"]).mean})
