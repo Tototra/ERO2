@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+._*
+# données d'enquête brutes : versionnées seulement si anonymisées (décision du groupe)
+data/enquete/*.csv
+!data/enquete/.gitkeep

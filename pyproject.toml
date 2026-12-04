@@ -1,0 +1,27 @@
+[project]
+name = "moulinette"
+version = "1.0.0"
+description = "SAÉ ERO2 — simulation de la moulinette EPITA (systèmes d'attente)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6",
+    "pyarrow>=14",
+    "pytest>=8",
+    "tqdm>=4.66",
+    "tabulate>=0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

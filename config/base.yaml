@@ -1,0 +1,39 @@
+# Paramètres de référence des campagnes. Unité de temps : la minute.
+# Tant que l'enquête de terrain n'est pas dépouillée (data/enquete/), TOUTES les valeurs
+# comportementales et d'infrastructure ci-dessous sont des HYPOTHESES (cf. rapport/hypotheses.md)
+# et font l'objet d'une analyse de sensibilité. `make enquete` régénère config/parametres_terrain.yaml
+# à partir des vraies réponses ; les campagnes le préfèrent à ce fichier s'il existe.
+
+simulation:
+  seed: 2027            # graine maîtresse (CRN : SeedSequence([seed, réplication]))
+  B: 200                # réplications par scénario (étude du nombre requis : campagne validation)
+  horizon: 3000.0       # min de push simulées (50 h) puis vidage du système
+  warmup: 300.0         # min écartées (étude de Welch : campagne validation)
+
+case1:
+  lam: 6.0              # HYPOTHESE H2 : ~3 M cycles/an ≈ 5,7 tags/min en moyenne annuelle
+  lam_rush: 7.5         # HYPOTHESE H2b : charge de pointe (+25 %) utilisée en Q2/Q3
+  K: 16                 # HYPOTHESE H3 : nb de runners d'exécution
+  mu_s: 0.5             # HYPOTHESE H3 : test-suite de 2 min en moyenne
+  mu_f: 8.0             # HYPOTHESE H5 : envoi au front 7,5 s en moyenne
+  k_s: 10               # point de départ du dimensionnement (Q2)
+  k_f: 5
+  backup_mean: 0.05     # HYPOTHESE H8 : écriture d'un back-up 3 s
+  retry_mean: 0.5       # HYPOTHESE H9 : délai moyen de re-tentative 30 s
+
+case2:                  # Atelier C
+  K: 10
+  mu_f: 8.0
+  ING:   {lam: 5.0, mean_service: 1.0}    # HYPOTHESE H11 : arrivées fréquentes, service court
+  PREPA: {lam: 0.5, mean_service: 7.0}    # HYPOTHESE H11 : rendus rares, service long
+  t_b: 30.0                               # HYPOTHESE H12 : barrage 30 min fermé / 15 min ouvert
+
+ux:                     # HYPOTHESE H14 (à remplacer par les seuils de l'enquête, Q7-Q8)
+  annoying_min: 5.0
+  unacceptable_min: 15.0
+  p_err_max: 0.01
+  p_blank_max: 0.001
+
+behaviour:              # HYPOTHESE H15 (enquête Q9) : re-tag si attente > patience
+  retag_patience: 10.0
+  retag_prob: 0.5
