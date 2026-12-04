@@ -35,7 +35,8 @@ robustness:       ## scénarios terrain S1-S4, lois non exponentielles, re-tag
 enquete:          ## dépouillement des VRAIES réponses data/enquete/reponses.csv
 	$(PY) -m analysis.enquete
 
-report:           ## rapport/rapport.md -> rapport/rapport.pdf (pandoc + typst)
+report:           ## rapport.src.md -> rapport.md (tableaux injectés) -> rapport.pdf (pandoc + typst)
+	$(PY) -m moulinette.report
 	$(PY) -c "import pypandoc; pypandoc.convert_file('rapport/rapport.md', 'pdf', outputfile='rapport/rapport.pdf', extra_args=['--pdf-engine=typst', '--resource-path=rapport', '-V', 'mainfont=Helvetica Neue', '-V', 'papersize=a4', '-V', 'margin=(x: 2cm, y: 2cm)', '--toc'])"
 
 slides:           ## support de soutenance (typst)

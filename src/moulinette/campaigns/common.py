@@ -66,6 +66,8 @@ def write_table(df: pd.DataFrame, run_dir: Path, name: str, floatfmt=".4g") -> s
     (Path(run_dir) / f"{name}.md").write_text(md + "\n")
     TABLES.mkdir(parents=True, exist_ok=True)
     (TABLES / f"{name}.md").write_text(md + "\n")
+    df.to_csv(Path(run_dir) / f"{name}.csv", index=False)
+    df.to_csv(TABLES / f"{name}.csv", index=False)  # lu par moulinette.report pour le rapport
     return md
 
 
