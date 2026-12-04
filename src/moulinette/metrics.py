@@ -67,7 +67,8 @@ def replication_metrics(tops: dict, cfg, integrals: dict) -> dict:
             m[f"T_var_{nm}"] = Tp.var(ddof=1) if Tp.size > 1 else np.nan
             Wp = (tops["t_arval_srv_exec"] - tp)[o & (st == DELIVERED)]
             m[f"W_mean_{nm}"] = Wp.mean() if Wp.size else np.nan
-            m[f"slowdown_{nm}"] = (Tp / tops["s_exec"][o & (st == DELIVERED)]).mean() if Tp.size else np.nan
+            # ralentissement = E[T]/E[S] (et non E[T/S] : E[1/S] est infini pour un service exponentiel)
+            m[f"slowdown_{nm}"] = Tp.mean() / tops["s_exec"][o & (st == DELIVERED)].mean() if Tp.size else np.nan
             waits.append(m[f"W_mean_{nm}"])
             m[f"p_err_{nm}"] = (o & (st == REFUSED)).sum() / npop if npop else np.nan
             m[f"p_gate_{nm}"] = (o & (st == GATE_REFUSED)).sum() / npop if npop else np.nan

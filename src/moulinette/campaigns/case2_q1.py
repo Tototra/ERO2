@@ -49,8 +49,8 @@ def main():
     rows = []
     for k, lab in (("T_mean_ING", "E[T] ING"), ("T_mean_PREPA", "E[T] PREPA"), ("T_mean", "E[T] global"),
                    ("T_p90_ING", "p90 ING"), ("T_p90_PREPA", "p90 PREPA"), ("W_mean_ING", "attente W ING"),
-                   ("W_mean_PREPA", "attente W PREPA"), ("slowdown_ING", "ralentissement T/S ING"),
-                   ("slowdown_PREPA", "ralentissement T/S PREPA"), ("jain_T", "Jain sur T"), ("jain_W", "Jain sur W"),
+                   ("W_mean_PREPA", "attente W PREPA"), ("slowdown_ING", "ralentissement E[T]/E[S] ING"),
+                   ("slowdown_PREPA", "ralentissement E[T]/E[S] PREPA"), ("jain_T", "Jain sur T"), ("jain_W", "Jain sur W"),
                    ("U1", "utilisation exécution"), ("U2", "utilisation front")):
         c = ci_mean(g[k])
         rows.append({"métrique": lab, "moyenne": c.mean, "± IC95": c.half, "p5 entre réplications": g[k].quantile(0.05),
