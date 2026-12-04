@@ -16,12 +16,16 @@ from ..stats import ci_mean, cohen_label, paired, pareto_mask, weighted_score
 from .common import C2, campaign, case2_cfg, write_table
 
 DELTAS = [0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
-CRIT = [("T_mean_ING", "E[T] ING"), ("T_mean_PREPA", "E[T] PREPA"), ("T_p90_PREPA", "p90 PREPA"),
-        ("p_refused", "refus"), ("gini_W", "Gini(W)"), ("K", "coût K")]
+CRIT = [("T_mean", "E[T] par tag"), ("T_mean_PREPA", "E[T] PREPA"), ("T_p90_PREPA", "p90 PREPA"),
+        ("p_refused", "refus"), ("gini_slowdown", "Gini(ralentissement)"), ("K", "coût K")]
+# seuils d'admissibilité (méthode des seuils du CM) — HYPOTHESE H16
+MAX_REFUS = 0.01          # un refus massif de tags n'est pas acceptable (UX, H14)
+MAX_PREPA_DEGRADATION = 1.25  # anti-famine : E[T] PREPA ≤ 1,25 × FIFO
+# ordre des poids : E[T] par tag, E[T] PREPA, p90 PREPA, refus, Gini(ralentissement), coût K
 PROFILES = {
-    "étudiants": [0.3, 0.3, 0.1, 0.2, 0.05, 0.05],
-    "équité pédagogique": [0.15, 0.15, 0.15, 0.15, 0.35, 0.05],
-    "infra (coût)": [0.15, 0.15, 0.05, 0.15, 0.05, 0.45],
+    "étudiants": [0.35, 0.2, 0.15, 0.1, 0.1, 0.1],
+    "équité pédagogique": [0.15, 0.2, 0.15, 0.1, 0.35, 0.05],
+    "infra (coût)": [0.2, 0.1, 0.05, 0.1, 0.05, 0.5],
     "équilibré": [1 / 6] * 6,
 }
 
@@ -58,18 +62,21 @@ def main():
     for name in scen:
         g = raw[raw.scenario == name].set_index("rep")
         r = {"candidat": name}
-        for k, lab in CRIT + [("T_mean", "E[T] livrés"), ("T_p90_ING", "p90 ING"), ("jain_W", "Jain(W)")]:
+        for k, lab in CRIT + [("T_mean_ING", "E[T] ING"), ("T_p90_ING", "p90 ING"), ("gini_W", "Gini(W)"),
+                              ("slowdown_ING", "ralentissement ING"), ("slowdown_PREPA", "ralentissement PREPA")]:
             r[lab] = g[k].mean()
             if k in ("T_mean_ING", "T_mean_PREPA"):
                 r[f"±{lab}"] = ci_mean(g[k]).half
-        for k, lab in (("T_mean_ING", "ING"), ("T_mean_PREPA", "PREPA")):
+        for k, lab in (("T_mean", "par tag"), ("T_mean_PREPA", "PREPA")):
             if name != "FIFO (référence)":
                 d = paired(base[k], g[k])
                 r[f"Δ{lab} vs FIFO"] = f"{d['diff']:+.2f} [{d['lo']:+.2f}; {d['hi']:+.2f}] d={d['cohen_d']:.1f}"
         rows.append(r)
     tab = pd.DataFrame(rows)
-    stable = tab["E[T] PREPA"] < 60  # écarte les candidats instables (dédiés 8+4 : ρ_P ≥ 1)
-    tab["stable"] = stable
+    fifo = tab.set_index("candidat").loc["FIFO (référence)"]
+    stable = ((tab["refus"] <= MAX_REFUS) & (tab["E[T] PREPA"] <= MAX_PREPA_DEGRADATION * fifo["E[T] PREPA"])
+              & ~tab.candidat.str.contains("oracle"))  # SJF oracle : borne non implémentable (durées inconnues)
+    tab["admissible"] = stable
     X = tab[[lab for _, lab in CRIT]].to_numpy(float)
     mask = np.zeros(len(tab), bool)
     mask[stable.to_numpy()] = pareto_mask(X[stable.to_numpy()])
@@ -79,7 +86,8 @@ def main():
         sc[stable.to_numpy()] = weighted_score(X[stable.to_numpy()], w)
         tab[f"score {prof}"] = sc
     write_table(tab, out, "case2_proposal_candidats")
-    short = tab[["candidat", "E[T] ING", "E[T] PREPA", "p90 PREPA", "refus", "Gini(W)", "coût K", "Pareto"]
+    short = tab[["candidat", "E[T] par tag", "E[T] ING", "E[T] PREPA", "p90 PREPA", "refus", "Gini(ralentissement)",
+                 "Gini(W)", "coût K", "admissible", "Pareto"]
                 + [f"score {p}" for p in PROFILES]]
     write_table(short, out, "case2_proposal_multicritere", floatfmt=".3g")
 
@@ -92,6 +100,15 @@ def main():
     Z = (Xs - lo) / np.where(hi > lo, hi - lo, 1)
     winners = names[np.argmin(Z @ W.T, axis=0)]
     freq = pd.Series(winners).value_counts(normalize=True).rename_axis("candidat").reset_index(name="part des 1res places")
+    # variante : équité mesurée par Gini sur les attentes W (définition du CM) au lieu du ralentissement
+    Xw = Xs.copy()
+    Xw[:, 4] = tab.loc[stable, "Gini(W)"].to_numpy(float)
+    lo2, hi2 = Xw.min(0), Xw.max(0)
+    Z2 = (Xw - lo2) / np.where(hi2 > lo2, hi2 - lo2, 1)
+    w2 = pd.Series(names[np.argmin(Z2 @ W.T, axis=0)]).value_counts(normalize=True)
+    freq["part des 1res places si équité = Gini(W)"] = freq.candidat.map(w2).fillna(0)
+    for c in set(w2.index) - set(freq.candidat):
+        freq.loc[len(freq)] = [c, 0.0, w2[c]]
     write_table(freq, out, "case2_proposal_sensibilite_poids")
 
     # figures : vieillissement Δ + nuage multicritère
@@ -99,7 +116,7 @@ def main():
     xs = [0.0] + DELTAS + [40.0]
     names_d = ["FIFO (référence)"] + [f"vieillissement Δ={d:g}" for d in DELTAS] + ["priorité ING (cμ)"]
     for i, (k, lab) in enumerate((("T_mean_ING", "E[T] ING"), ("T_mean_PREPA", "E[T] PREPA"), ("T_p90_PREPA", "p90 PREPA"),
-                                  ("T_mean", "E[T] global"))):
+                                  ("T_mean", "E[T] par tag"))):
         cs = [ci_mean(raw[raw.scenario == n][k]) for n in names_d]
         errbar(ax[0], xs, [c.mean for c in cs], [c.half for c in cs], label=lab, color=COLORS[i])
     ax[0].set_xscale("symlog", linthresh=0.5)
@@ -107,14 +124,17 @@ def main():
     ax[0].set(xlabel="bonus de vieillissement Δ accordé aux ING (min)", ylabel="min",
               title="Priorité avec vieillissement : de FIFO (Δ=0) à la priorité stricte (Δ=∞)")
     ax[0].legend(fontsize=8)
-    st = tab[stable]
+    st = tab[tab["E[T] PREPA"] < 15]
     sc = ax[1].scatter(st["E[T] ING"], st["E[T] PREPA"], c=st["coût K"], cmap="viridis", s=45 + 400 * st["refus"],
-                       edgecolor=np.where(st["Pareto"], "k", "none"), lw=1.2)
+                       edgecolor=np.where(st["Pareto"], "k", "none"), lw=1.2,
+                       marker="o")
+    ax[1].axhline(MAX_PREPA_DEGRADATION * fifo["E[T] PREPA"], color="#e0663a", ls="--", lw=0.8, label="seuil anti-famine PREPA")
+    ax[1].legend(fontsize=7, loc="upper right")
     for _, r in st.iterrows():
         ax[1].annotate(r["candidat"], (r["E[T] ING"], r["E[T] PREPA"]), fontsize=6.5, xytext=(3, 3), textcoords="offset points")
     fig.colorbar(sc, ax=ax[1], label="coût K (serveurs)")
     ax[1].set(xlabel="E[T] ING (min)", ylabel="E[T] PREPA (min)", xscale="log",
-              title="Candidats (contour noir = Pareto ; taille ∝ refus)")
+              title="Candidats (contour noir = Pareto parmi admissibles ; taille ∝ refus)")
     save(fig, out, "case2_proposal")
 
     fig, ax = plt.subplots(figsize=(7, 3.4))

@@ -55,7 +55,7 @@ def replication_metrics(tops: dict, cfg, integrals: dict) -> dict:
 
     pops = cfg.populations
     if len(pops) > 1:
-        means, waits = [], []
+        means, waits, slows = [], [], []
         for p, pop in enumerate(pops):
             o = obs & (tops["population"] == p)
             npop = int(o.sum())
@@ -70,6 +70,7 @@ def replication_metrics(tops: dict, cfg, integrals: dict) -> dict:
             # ralentissement = E[T]/E[S] (et non E[T/S] : E[1/S] est infini pour un service exponentiel)
             m[f"slowdown_{nm}"] = Tp.mean() / tops["s_exec"][o & (st == DELIVERED)].mean() if Tp.size else np.nan
             waits.append(m[f"W_mean_{nm}"])
+            slows.append(m[f"slowdown_{nm}"])
             m[f"p_err_{nm}"] = (o & (st == REFUSED)).sum() / npop if npop else np.nan
             m[f"p_gate_{nm}"] = (o & (st == GATE_REFUSED)).sum() / npop if npop else np.nan
             m[f"p_refused_{nm}"] = m[f"p_err_{nm}"] + m[f"p_gate_{nm}"] if npop else np.nan
@@ -82,4 +83,9 @@ def replication_metrics(tops: dict, cfg, integrals: dict) -> dict:
         ok = np.all(np.isfinite(waits)) and waits.sum() > 0
         m["jain_W"] = jain(waits) if ok else np.nan
         m["gini_W"] = gini(waits) if ok else np.nan
+        # équité relative : chacun attend en proportion de la taille de son travail
+        slows = np.array(slows)
+        ok = np.all(np.isfinite(slows))
+        m["jain_slowdown"] = jain(slows) if ok else np.nan
+        m["gini_slowdown"] = gini(slows) if ok else np.nan
     return m
