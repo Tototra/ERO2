@@ -1,0 +1,129 @@
+campaign: case1_q1_instable
+date: 20261204-150341
+git: 643b67f
+B: 50
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: dépendance à l'horizon, λ=9
+scenarios:
+  H=100:
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 100.0
+    warmup: 0.0
+  H=200:
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 200.0
+    warmup: 0.0
+  H=400:
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 400.0
+    warmup: 0.0
+  H=800:
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 800.0
+    warmup: 0.0

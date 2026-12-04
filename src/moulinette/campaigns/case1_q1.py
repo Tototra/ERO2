@@ -133,7 +133,7 @@ def baseline_and_bottleneck():
 
 def trajectories(run_dir):
     """N(t) : stable (ρ=0,75), critique (ρ=0,975) et instable (λ > μ_f)."""
-    regimes = [(6.0, "stable ρ2 = 0,75"), (7.8, "critique ρ2 = 0,975"), (9.0, "instable λ = 9 > μ_f = 8")]
+    regimes = [(6.0, "stable ρ2 = 0,75"), (7.8, "critique ρ2 = 0,975"), (9.0, "instable λ = 9 > K μ_s = μ_f = 8")]
     fig, ax = plt.subplots(1, 3, figsize=(13, 3.4), sharex=True)
     rows = []
     for k, (lam, lab) in enumerate(regimes):
@@ -150,14 +150,14 @@ def trajectories(run_dir):
                 ax[k].step(tr["t"], tr["N1"], where="post", lw=0.6, alpha=0.8, label="N1 exécution (1 run)")
                 ax[k].step(tr["t"], tr["N2"], where="post", lw=0.6, alpha=0.8, label="N2 front (1 run)")
         ax[k].plot(grid, acc / 50, "k", lw=1.4, label="N total moyen (50 runs)")
-        j_l1 = th.mmck(min(lam, 7.9), C1["mu_s"], C1["K"])["L"]
         if lam < C1["mu_f"]:
             j = th.tandem_jackson(lam, C1["K"], C1["mu_s"], C1["mu_f"])
             ax[k].axhline(j["L1"] + j["L2"], color="#e0663a", ls="--", label=f"E[N] théorique = {j['L1'] + j['L2']:.1f}")
         else:
-            ax[k].plot(grid, j_l1 + (lam - C1["mu_f"]) * grid, color="#e0663a", ls="--", label="pente λ − μ_f = 1 /min")
+            ax[k].plot(grid, (lam - min(C1["mu_f"], C1["K"] * C1["mu_s"])) * grid, color="#e0663a", ls="--",
+                       label="croissance linéaire, pente λ − 8 = 1 /min")
         ax[k].set(title=lab, xlabel="t (min)", ylabel="agents dans le système")
-        ax[k].legend(fontsize=7)
+        ax[k].legend(fontsize=7, loc="upper left")
         rows.append({"λ": lam, "régime": lab, "N moyen à t=600 (50 runs)": acc[-1] / 50})
     save(fig, run_dir, "case1_q1_trajectoires")
     write_table(pd.DataFrame(rows), run_dir, "case1_q1_trajectoires")
