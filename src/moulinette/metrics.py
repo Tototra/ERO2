@@ -39,6 +39,9 @@ def replication_metrics(tops: dict, cfg, integrals: dict) -> dict:
     m["p_delivered"] = deliv.sum() / n if n else np.nan
     m.update(_tstats(T, "T"))
     m["T_max"] = T.max() if T.size else np.nan
+    # seuils UX (H14 : 5 min gênant, 15 min inacceptable) — proportion des pushs concernés
+    for thr in (5, 15):
+        m[f"p_T_gt{thr}"] = (T > thr).mean() if T.size else np.nan
     m["W_exec_mean"] = np.nanmean((tops["t_arval_srv_exec"] - tp)[executed]) if executed.any() else np.nan
     m["T1_mean"] = np.nanmean((tops["t_depart_exec"] - tp)[executed]) if executed.any() else np.nan
     m["T2_mean"] = np.mean((tops["t_depart_sys"] - tops["t_depart_exec"])[deliv]) if deliv.any() else np.nan
