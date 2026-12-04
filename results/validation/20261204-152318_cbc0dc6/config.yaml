@@ -1,0 +1,347 @@
+campaign: validation
+date: 20261204-152318
+git: cbc0dc6
+B: 200
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: simu vs théorie
+scenarios:
+  M/M/1 λ=5 μ=6 (ρ=0.83):
+    populations:
+    - name: A
+      lam: 5
+      mu_s: 6
+      profile: null
+    K: 1
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/2 λ=5 μ=3 (ρ=0.83):
+    populations:
+    - name: A
+      lam: 5
+      mu_s: 3
+      profile: null
+    K: 2
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/8 λ=7.2 μ=1 (ρ=0.90):
+    populations:
+    - name: A
+      lam: 7.2
+      mu_s: 1
+      profile: null
+    K: 8
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/16 λ=7.2 μ=0.5 (ρ=0.90):
+    populations:
+    - name: A
+      lam: 7.2
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/1/3 (TP):
+    populations:
+    - name: A
+      lam: 10
+      mu_s: 30
+      profile: null
+    K: 1
+    mu_f: null
+    k_s: 2
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/6/6 Erlang B:
+    populations:
+    - name: A
+      lam: 8
+      mu_s: 1
+      profile: null
+    K: 6
+    mu_f: null
+    k_s: 0
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  M/M/16/26 (station 1, k_s=10):
+    populations:
+    - name: A
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: null
+    k_s: 10
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 6000.0
+    warmup: 600.0
+  Tandem Jackson M/M/16→M/M/1 λ=6:
+    populations:
+    - name: A
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Tandem fini λ=7.5 k_s=10 k_f=5:
+    populations:
+    - name: A
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 10
+    k_f: 5
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  M/H2/1 (2 populations FIFO):
+    populations:
+    - name: I
+      lam: 0.5
+      mu_s: 1.6666666666666667
+      profile: null
+    - name: P
+      lam: 0.05
+      mu_s: 0.25
+      profile: null
+    K: 1
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 60000
+    warmup: 6000
+  M/H2/1 priorité non préemptive I>P:
+    populations:
+    - name: I
+      lam: 0.5
+      mu_s: 1.6666666666666667
+      profile: null
+    - name: P
+      lam: 0.05
+      mu_s: 0.25
+      profile: null
+    K: 1
+    mu_f: null
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: priority
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 60000
+    warmup: 6000

@@ -1,0 +1,487 @@
+campaign: case2_q2
+date: 20261204-153051
+git: c403fc0
+B: 200
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: barrage t_b / t_b/2
+scenarios:
+  FIFO sans barrage:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=5:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 5.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=10:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 10.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=20:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 20.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=30:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 30.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=60:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 60.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  loss t_b=120:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 120.0
+      mode: loss
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=5:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 5.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=10:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 10.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=20:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 20.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=30:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 30.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=60:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 60.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  hold t_b=120:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate:
+      pop: 0
+      t_b: 120.0
+      mode: hold
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0

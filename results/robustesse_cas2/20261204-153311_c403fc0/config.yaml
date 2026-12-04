@@ -1,0 +1,349 @@
+campaign: robustesse_cas2
+date: 20261204-153311
+git: c403fc0
+B: 200
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: Atelier C en pointe
+scenarios:
+  Atelier C nominal (ρ1=0,85) | FIFO:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C nominal (ρ1=0,85) | priorité ING:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: priority
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C nominal (ρ1=0,85) | vieillissement Δ=10:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: aging
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 10.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C nominal (ρ1=0,85) | vieillissement Δ=5, K=11:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 11
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: aging
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 5.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C nominal (ρ1=0,85) | FIFO K=11:
+    populations:
+    - name: ING
+      lam: 5.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 11
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C pointe ING ×1,2 (ρ1=0,95) | FIFO:
+    populations:
+    - name: ING
+      lam: 6.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C pointe ING ×1,2 (ρ1=0,95) | priorité ING:
+    populations:
+    - name: ING
+      lam: 6.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: priority
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C pointe ING ×1,2 (ρ1=0,95) | vieillissement Δ=10:
+    populations:
+    - name: ING
+      lam: 6.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 10
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: aging
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 10.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C pointe ING ×1,2 (ρ1=0,95) | vieillissement Δ=5, K=11:
+    populations:
+    - name: ING
+      lam: 6.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 11
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: aging
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 5.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  Atelier C pointe ING ×1,2 (ρ1=0,95) | FIFO K=11:
+    populations:
+    - name: ING
+      lam: 6.0
+      mu_s: 1.0
+      profile: null
+    - name: PREPA
+      lam: 0.5
+      mu_s: 0.14285714285714285
+      profile: null
+    K: 11
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0

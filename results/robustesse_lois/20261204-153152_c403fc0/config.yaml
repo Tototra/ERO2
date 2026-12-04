@@ -1,0 +1,159 @@
+campaign: robustesse_lois
+date: 20261204-153152
+git: c403fc0
+B: 200
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: lois de service d'exécution non exponentielles
+scenarios:
+  exp cv=1:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  det cv=0:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: det
+    service_cv: 0.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  lognorm cv=0.5:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: lognorm
+    service_cv: 0.5
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  lognorm cv=2:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: lognorm
+    service_cv: 2.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  lognorm cv=3:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: lognorm
+    service_cv: 3.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0

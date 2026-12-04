@@ -1,0 +1,672 @@
+campaign: robustesse_scenarios
+date: 20261204-153245
+git: c403fc0
+B: 100
+seed: 2027
+crn: SeedSequence([seed, rep]).spawn(streams) — mêmes flux pour tous les scénarios
+meta:
+  part: S1-S4 + re-tag
+  behaviour:
+    retag_patience: 10.0
+    retag_prob: 0.5
+scenarios:
+  S1 calme (λ=3) | actuelle (k_s=10, k_f=5):
+    populations:
+    - name: ALL
+      lam: 3.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 10
+    k_f: 5
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S1 calme (λ=3) | recommandée (k_s=26, k_f=53, back-up):
+    populations:
+    - name: ALL
+      lam: 3.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S1 calme (λ=3) | recommandée + front ×1,5:
+    populations:
+    - name: ALL
+      lam: 3.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 12.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S2' pointe stationnaire (λ=7,5) | actuelle (k_s=10, k_f=5):
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 10
+    k_f: 5
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S2' pointe stationnaire (λ=7,5) | recommandée (k_s=26, k_f=53, back-up):
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S2' pointe stationnaire (λ=7,5) | recommandée + front ×1,5:
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 12.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×1,5 (λ=9) | actuelle (k_s=10, k_f=5):
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 10
+    k_f: 5
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×1,5 (λ=9) | recommandée (k_s=26, k_f=53, back-up):
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×1,5 (λ=9) | recommandée + front ×1,5:
+    populations:
+    - name: ALL
+      lam: 9.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 12.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×2 (λ=12) | actuelle (k_s=10, k_f=5):
+    populations:
+    - name: ALL
+      lam: 12.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 10
+    k_f: 5
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×2 (λ=12) | recommandée (k_s=26, k_f=53, back-up):
+    populations:
+    - name: ALL
+      lam: 12.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×2 (λ=12) | recommandée + front ×1,5:
+    populations:
+    - name: ALL
+      lam: 12.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 12.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  S4 croissance ×2 (λ=12) | K=32, front ×2, k_s=26, k_f=53, back-up:
+    populations:
+    - name: ALL
+      lam: 12.0
+      mu_s: 0.5
+      profile: null
+    K: 32
+    mu_f: 16.0
+    k_s: 26
+    k_f: 53
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: overflow
+    backup_p: 1.0
+    backup_mean: 0.05
+    retry_mean: 0.5
+    storage_cap: 200
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=6.0 | sans re-tag:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=6.0 | re-tag p=0,5 après 10 min:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 10.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=6.0 | re-tag p=0,5 après 5 min:
+    populations:
+    - name: ALL
+      lam: 6.0
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 5.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.5 | sans re-tag:
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.5 | re-tag p=0,5 après 10 min:
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 10.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.5 | re-tag p=0,5 après 5 min:
+    populations:
+    - name: ALL
+      lam: 7.5
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 5.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.8 | sans re-tag:
+    populations:
+    - name: ALL
+      lam: 7.8
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: null
+    retag_prob: 0.0
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.8 | re-tag p=0,5 après 10 min:
+    populations:
+    - name: ALL
+      lam: 7.8
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 10.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0
+  re-tag λ=7.8 | re-tag p=0,5 après 5 min:
+    populations:
+    - name: ALL
+      lam: 7.8
+      mu_s: 0.5
+      profile: null
+    K: 16
+    mu_f: 8.0
+    k_s: null
+    k_f: null
+    service_dist: exp
+    service_cv: 1.0
+    discipline: fifo
+    priority_order:
+    - 0
+    - 1
+    aging_bonus:
+    - 0.0
+    - 0.0
+    partition: null
+    backup: null
+    backup_p: 1.0
+    backup_mean: 0.0
+    retry_mean: 0.5
+    storage_cap: null
+    gate: null
+    retag_patience: 5.0
+    retag_prob: 0.5
+    horizon: 3000.0
+    warmup: 300.0

@@ -72,7 +72,7 @@
 // 5
 #step[Simulation — cas 1 Q1] = Le goulot est le front, pas les runners
 #fig("case1_q1_goulot.png")
-#key[Stable si et seulement si λ < Kμ_s et λ < μ_f. Pour K ≥ 16, ajouter des runners ne sert à rien : il faut accélérer le front. Pour ρ ≥ 1, N(t) croît linéairement : c'est hors du périmètre de validité.]
+#key[Stable si et seulement si λ < Kμ_s et λ < μ_f. À λ = 7, E[T] plafonne à 3,0 min dès K ≈ 24 (plancher fixé par le front) : au-delà, seul un front plus rapide aide (μ_f 8 → 16 : −0,9 min). Pour ρ ≥ 1, N(t) croît linéairement : c'est hors du périmètre de validité.]
 #pagebreak()
 
 // 6

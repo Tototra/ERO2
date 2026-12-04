@@ -3,6 +3,17 @@ title: "SAÉ ERO2 — La moulinette comme système d'attente"
 subtitle: "Simulation, validation théorique, benchmark statistique et préconisations"
 date: "Rapport de groupe — ING3 SCIA, 2026–2027 (enseignant : N. Karamanov)"
 lang: fr
+margin:
+  x: 1.8cm
+  y: 2cm
+header-includes:
+  - |
+    ```{=typst}
+    #show figure: set block(breakable: true)
+    #show table: set text(size: 7pt)
+    #set table(inset: (x: 3pt, y: 2.5pt))
+    #show figure.where(kind: table): set figure.caption(position: top)
+    ```
 ---
 
 # Résumé exécutif
@@ -11,7 +22,7 @@ Nous modélisons la moulinette EPITA comme un réseau de files d'attente : un ta
 
 Principaux résultats, avec les paramètres de référence (hypothèses H1 à H19, en attente de l'enquête de terrain) :
 
-1. **Le goulot est le front, pas les runners.** Au-delà de K = 16, ajouter des runners ne change presque rien. Accélérer l'unique serveur front est le levier, et sa saturation (λ ≥ μ_f) borne le périmètre de stabilité.
+1. **Le goulot est le front, pas les runners.** À λ = 7, E[T] plafonne à 3,0 min dès K ≈ 24 : au-delà, ajouter des runners ne change plus rien. Accélérer l'unique serveur front est le levier, et sa saturation (λ ≥ μ_f) borne le périmètre de stabilité.
 2. **Les files finies sous-dimensionnées détruisent l'expérience.** Avec (k_s, k_f) = (10, 5) en pointe, 3,7 % des tags sont refusés et 9,7 % des résultats deviennent des pages blanches, ce qui gaspille 9 % du calcul. Pour respecter P_err ≤ 1 % et P_blank ≤ 0,1 %, il faut k_s ≥ 26 et k_f ≥ 52. Ce dimensionnement est trouvé par CTMC exacte et confirmé par simulation.
 3. **Le back-up remplace la perte par du délai.** En systématique, P_blank = 0, mais E[T] augmente de +0,8 min et la variance de +22 % (overflow) à +61 % (retry). Le back-up aléatoire est un compromis réglable par p. Le back-up ne crée pas de capacité.
 4. **Atelier C : le mélange ING/PREPA double l'attente.** Le coefficient de variation du service est C_s² = 3,5. Les ING, dont les jobs sont courts, en paient le prix.
@@ -56,7 +67,7 @@ Le sujet ne fournit aucune donnée chiffrée. Nous construisons donc un modèle 
 
 ## 3.1 Le modèle « Waterfall » (cas 1)
 
-![Le tandem modélisé.](figures/case1_q1_stabilite.png){width=100%}
+![Carte de stabilité max(ρ1, ρ2) du tandem en fonction de (λ, K), et E[T] simulé (IC 95 %) comparé à Jackson.](figures/case1_q1_stabilite.png){width=100%}
 
 - Arrivées de Poisson de taux λ (H2). Station 1 « exécution » : K serveurs, service Exp(μ_s), file FIFO de k_s places (infinie au Q1). Station 2 « front » : 1 serveur, service Exp(μ_f), file de k_f places.
 - **Notation de Kendall** : au Q1, M/M/K → M/M/1, soit un réseau de Jackson en tandem. Au Q2, M/M/K/(K+k_s) → ·/M/1/(1+k_f) (H4 : k_s et k_f comptent les places d'attente).
@@ -114,11 +125,11 @@ Près de la saturation (ρ = 0,94), les réplications sont très variables, et u
 
 ## 5.1 Q1 : files infinies
 
-**(a) Paramètres** : λ, K, μ_s, μ_f. **(b) Stabilité** : le système est stable si et seulement si λ < Kμ_s **et** λ < μ_f. La carte (§3.1) montre deux régions. Pour K < μ_f/μ_s = 16, le goulot est l'exécution. Pour K ≥ 16, c'est le front, et l'ajout de runners est alors inutile.
+**(a) Paramètres** : λ, K, μ_s, μ_f. **(b) Stabilité** : le système est stable si et seulement si λ < Kμ_s **et** λ < μ_f. La carte (§3.1) montre deux régions. Pour K < μ_f/μ_s = 16, le goulot est l'exécution. Pour K ≥ 16, c'est le front. À λ = 7, passer de K = 16 à K = 24 fait encore gagner 0,51 min (la station d'exécution reste chargée, ρ1 = 0,875), puis E[T] plafonne à 3,01 min, le plancher 1/μ_s + 1/(μ_f − λ) = 3 fixé par le front. Doubler μ_f (8 → 16) fait gagner 0,90 min.
 
 <!-- table: case1_q1_reference | métrique, théorie, simulation, ± IC95, IC ∋ théorie | .4g -->
 
-![Gauche : λ = 7, E[T] en fonction de K. Au-delà de 16, on reste au plancher fixé par le front. Centre : accélérer le front est le vrai levier. Droite : sensibilité à la durée des test-suites.](figures/case1_q1_goulot.png){width=100%}
+![Gauche : λ = 7, E[T] en fonction de K. Dès K ≈ 24, on atteint le plancher fixé par le front. Centre : accélérer le front est le vrai levier. Droite : sensibilité à la durée des test-suites.](figures/case1_q1_goulot.png){width=100%}
 
 ![Distribution du temps de séjour : la queue est exponentielle, et la théorie (T1 ⊥ T2, réversibilité) est retrouvée jusqu'au p99.](figures/case1_q1_distribution.png){width=100%}
 

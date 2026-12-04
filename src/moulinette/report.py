@@ -20,9 +20,12 @@ MARK = re.compile(r"<!--\s*table:\s*([\w\-]+)\s*(?:\|\s*([^|]*?)\s*)?(?:\|\s*(\S
 
 def render(m: re.Match) -> str:
     name, cols, fmt = m.group(1), m.group(2), m.group(3) or ".3g"
+    if cols and re.fullmatch(r"\.\d+[a-z]", cols):  # `<!-- table: nom | .4g -->` : format seul
+        cols, fmt = None, cols
     df = pd.read_csv(TABLES / f"{name}.csv")
     if cols:
         df = df[[c.strip() for c in cols.split(",")]]
+    df.columns = [str(c).replace("|", "—") for c in df.columns]  # « | » casserait le tableau Markdown
     for c in df.columns:
         if df[c].dtype == bool:
             df[c] = df[c].map({True: "oui", False: "non"})
