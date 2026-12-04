@@ -16,17 +16,17 @@ from ..stats import ci_mean, cohen_label, paired, pareto_mask, weighted_score
 from .common import C2, campaign, case2_cfg, write_table
 
 DELTAS = [0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
-CRIT = [("T_mean", "E[T] par tag"), ("T_mean_PREPA", "E[T] PREPA"), ("T_p90_PREPA", "p90 PREPA"),
-        ("p_refused", "refus"), ("gini_slowdown", "Gini(ralentissement)"), ("K", "coût K")]
+CRIT = [("T_mean_ING", "E[T] ING"), ("T_mean_PREPA", "E[T] PREPA"), ("p_refused", "refus"),
+        ("gini_slowdown", "Gini(ralentissement)"), ("K", "coût K")]
 # seuils d'admissibilité (méthode des seuils du CM) — HYPOTHESE H16
 MAX_REFUS = 0.01          # un refus massif de tags n'est pas acceptable (UX, H14)
 MAX_PREPA_DEGRADATION = 1.25  # anti-famine : E[T] PREPA ≤ 1,25 × FIFO
-# ordre des poids : E[T] par tag, E[T] PREPA, p90 PREPA, refus, Gini(ralentissement), coût K
+# ordre des poids : E[T] ING, E[T] PREPA, refus, Gini(ralentissement), coût K
 PROFILES = {
-    "étudiants": [0.35, 0.2, 0.15, 0.1, 0.1, 0.1],
-    "équité pédagogique": [0.15, 0.2, 0.15, 0.1, 0.35, 0.05],
-    "infra (coût)": [0.2, 0.1, 0.05, 0.1, 0.05, 0.5],
-    "équilibré": [1 / 6] * 6,
+    "étudiants": [0.3, 0.3, 0.2, 0.1, 0.1],
+    "équité pédagogique": [0.2, 0.2, 0.1, 0.4, 0.1],
+    "infra (coût)": [0.2, 0.2, 0.05, 0.05, 0.5],
+    "équilibré": [0.2] * 5,
 }
 
 
@@ -62,7 +62,8 @@ def main():
     for name in scen:
         g = raw[raw.scenario == name].set_index("rep")
         r = {"candidat": name}
-        for k, lab in CRIT + [("T_mean_ING", "E[T] ING"), ("T_p90_ING", "p90 ING"), ("gini_W", "Gini(W)"),
+        for k, lab in CRIT + [("T_mean", "E[T] par tag"), ("T_p90_ING", "p90 ING"), ("T_p90_PREPA", "p90 PREPA"),
+                              ("gini_W", "Gini(W)"),
                               ("slowdown_ING", "ralentissement ING"), ("slowdown_PREPA", "ralentissement PREPA")]:
             r[lab] = g[k].mean()
             if k in ("T_mean_ING", "T_mean_PREPA"):
@@ -78,38 +79,35 @@ def main():
               & ~tab.candidat.str.contains("oracle"))  # SJF oracle : borne non implémentable (durées inconnues)
     tab["admissible"] = stable
     X = tab[[lab for _, lab in CRIT]].to_numpy(float)
+    adm = stable.to_numpy()
     mask = np.zeros(len(tab), bool)
-    mask[stable.to_numpy()] = pareto_mask(X[stable.to_numpy()])
+    mask[adm] = pareto_mask(X[adm])
     tab["Pareto"] = mask
+    # CM : on choisit PARMI les solutions de Pareto -> normalisation min-max sur le front seulement
     for prof, w in PROFILES.items():
         sc = np.full(len(tab), np.nan)
-        sc[stable.to_numpy()] = weighted_score(X[stable.to_numpy()], w)
+        sc[mask] = weighted_score(X[mask], w)
         tab[f"score {prof}"] = sc
     write_table(tab, out, "case2_proposal_candidats")
-    short = tab[["candidat", "E[T] par tag", "E[T] ING", "E[T] PREPA", "p90 PREPA", "refus", "Gini(ralentissement)",
-                 "Gini(W)", "coût K", "admissible", "Pareto"]
-                + [f"score {p}" for p in PROFILES]]
+    short = tab[["candidat", "E[T] ING", "E[T] PREPA", "E[T] par tag", "p90 PREPA", "refus", "Gini(ralentissement)",
+                 "Gini(W)", "coût K", "admissible", "Pareto"] + [f"score {p}" for p in PROFILES]]
     write_table(short, out, "case2_proposal_multicritere", floatfmt=".3g")
 
-    # sensibilité aux poids : fréquence de 1re place sur 20 000 vecteurs de Dirichlet
+    # sensibilité aux poids (20 000 vecteurs de Dirichlet), à budget constant (K = 10) et libre
     rng = np.random.default_rng(0)
     W = rng.dirichlet(np.ones(len(CRIT)), 20000)
-    Xs = X[stable.to_numpy()]
-    names = tab.candidat[stable].to_numpy()
-    lo, hi = Xs.min(0), Xs.max(0)
-    Z = (Xs - lo) / np.where(hi > lo, hi - lo, 1)
-    winners = names[np.argmin(Z @ W.T, axis=0)]
-    freq = pd.Series(winners).value_counts(normalize=True).rename_axis("candidat").reset_index(name="part des 1res places")
-    # variante : équité mesurée par Gini sur les attentes W (définition du CM) au lieu du ralentissement
-    Xw = Xs.copy()
-    Xw[:, 4] = tab.loc[stable, "Gini(W)"].to_numpy(float)
-    lo2, hi2 = Xw.min(0), Xw.max(0)
-    Z2 = (Xw - lo2) / np.where(hi2 > lo2, hi2 - lo2, 1)
-    w2 = pd.Series(names[np.argmin(Z2 @ W.T, axis=0)]).value_counts(normalize=True)
-    freq["part des 1res places si équité = Gini(W)"] = freq.candidat.map(w2).fillna(0)
-    for c in set(w2.index) - set(freq.candidat):
-        freq.loc[len(freq)] = [c, 0.0, w2[c]]
-    write_table(freq, out, "case2_proposal_sensibilite_poids")
+    freqs = []
+    for label, sel in (("budget libre", mask), ("budget constant K=10", mask & (tab["coût K"] == C2["K"]).to_numpy())):
+        for fair_col in ("Gini(ralentissement)", "Gini(W)"):
+            Xs = X[sel].copy()
+            Xs[:, 3] = tab.loc[sel, fair_col].to_numpy(float)
+            lo, hi = Xs.min(0), Xs.max(0)
+            Z = (Xs - lo) / np.where(hi > lo, hi - lo, 1)
+            win = pd.Series(tab.candidat[sel].to_numpy()[np.argmin(Z @ W.T, axis=0)]).value_counts(normalize=True)
+            freqs.append(win.rename(f"{label} | équité = {fair_col}"))
+    freq = pd.concat(freqs, axis=1).fillna(0).rename_axis("candidat").reset_index()
+    freq = freq.sort_values(freq.columns[1], ascending=False)
+    write_table(freq, out, "case2_proposal_sensibilite_poids", floatfmt=".3f")
 
     # figures : vieillissement Δ + nuage multicritère
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
@@ -137,10 +135,16 @@ def main():
               title="Candidats (contour noir = Pareto parmi admissibles ; taille ∝ refus)")
     save(fig, out, "case2_proposal")
 
-    fig, ax = plt.subplots(figsize=(7, 3.4))
-    ax.barh(freq.candidat[::-1], freq["part des 1res places"][::-1], color=COLORS[0])
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    cols = freq.columns[1:]
+    y = np.arange(len(freq))
+    for i, c in enumerate(cols):
+        ax.barh(y + (i - 1.5) * 0.2, freq[c], height=0.2, label=c, color=COLORS[i])
+    ax.set_yticks(y, freq.candidat)
+    ax.invert_yaxis()
     ax.set(xlabel="part des 20 000 jeux de poids (Dirichlet) où le candidat est classé 1er",
-           title="Robustesse du classement aux poids des critères")
+           title="Robustesse du classement aux poids des critères (parmi le front de Pareto)")
+    ax.legend(fontsize=7)
     save(fig, out, "case2_proposal_poids")
 
 
